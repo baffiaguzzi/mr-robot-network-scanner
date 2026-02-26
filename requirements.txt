@@ -1,0 +1,7 @@
+requests
+colorama
+pysnmp
+pythonping
+tqdm
+scapy 
+mac-vendor-lookup
