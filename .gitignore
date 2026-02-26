@@ -1,0 +1,8 @@
+# Folders
+/scans/
+/scansioni/
+/network_logs/
+
+# Files
+device_state.json
+network_data.json
