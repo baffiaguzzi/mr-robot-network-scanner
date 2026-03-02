@@ -14,45 +14,45 @@ Designed for sysadmins and developers to discover devices, scan ports, assess ri
 ## Features
 
 ### **Configurable & Extensible**
-• **Network ranges, ports, critical endpoints, and risk thresholds defined in `/config/settings.py`.**
-• **Easy to extend with new device classifiers, risk rules, and scan logic.**
+####Network ranges, ports, critical endpoints, and risk thresholds defined in `/config/settings.py`.
+####Easy to extend with new device classifiers, risk rules, and scan logic.
 
 ### **Network Discovery**
-• **ARP-based discovery across your subnet.**
-• **MAC vendor resolution, DHCP fingerprinting, reverse DNS lookups.**
-• **Device OS guessing and HTTP/printer service detection.**
+####ARP-based discovery across your subnet.
+####MAC vendor resolution, DHCP fingerprinting, reverse DNS lookups.
+####Device OS guessing and HTTP/printer service detection.
 
 ### **Port Scanning & Recon**
-• **Scans common and critical ports concurrently.**
-• **Fingerprints devices, classifies types (iPhone, Mac, Printer, Router, etc.).**
-• **Calculates device risk based on open ports and vendor database.**
+####Scans common and critical ports concurrently.
+####Fingerprints devices, classifies types (iPhone, Mac, Printer, Router, etc.).
+####Calculates device risk based on open ports and vendor database.
 
 ### **Analysis & Anomaly Detection**
-• **Maintains baseline of known devices.**
-• **Detects new devices, IP changes, or unexpected open ports.**
-• **Risk scoring and vendor risk lookup.**
+####Maintains baseline of known devices.
+####Detects new devices, IP changes, or unexpected open ports.
+####Risk scoring and vendor risk lookup.
 
 ### **Live Monitoring**
-• **Real-time CLI console to inspect devices, watch IPs, and see top risky devices.**
-• **Interactive commands: :help, :top, :new, :watch <IP>, :timeline <IP>.**
-• **Live stats and ASCII visualizations of network activity.**
+####Real-time CLI console to inspect devices, watch IPs, and see top risky devices.
+####Interactive commands: :help, :top, :new, :watch <IP>, :timeline <IP>.
+####Live stats and ASCII visualizations of network activity.
 
 ### **Output & Visualization**
-• **Generates dynamic HTML network maps.**
-• **Snapshots of scans saved for historical analysis.**
-• **Color-coded risk, vendor-specific labeling, auto-refresh maps.**
+####Generates dynamic HTML network maps.
+####Snapshots of scans saved for historical analysis.
+####Color-coded risk, vendor-specific labeling, auto-refresh maps.
 
 ### **Terminal Animations**
-• **Thread-safe spinners and radar-style animations for long-running scans.**
-• **Clean, responsive live progress updates.**
+####Thread-safe spinners and radar-style animations for long-running scans.
+####Clean, responsive live progress updates.
 
 ### **Thread-safe Utilities**
-• **Safe printing and progress reporting for multi-threaded scans.**
-• **Prevents console conflicts during live monitoring.**
+####Safe printing and progress reporting for multi-threaded scans.
+####Prevents console conflicts during live monitoring.
 
 ### **Cross-platform Batch Integration**
-• **Optional .bat file for Windows to run scans without opening VS Code.**
-• **Virtualenv support included.**
+####Optional .bat file for Windows to run scans without opening VS Code.
+####Virtualenv support included.
 
 ---
 
@@ -72,7 +72,7 @@ pip install -r requirements.txt
 
 ## Project structure
 
-```
+```bash
 network_check/
 ├─ main.py
 ├─ analysis/
@@ -122,7 +122,7 @@ network_check/
 
 ## How it works (runtime flow)
 
-1) **Start the tool**
+### 1) **Start the tool**
 
 ```bash
   python3 -m venv venv
@@ -133,25 +133,21 @@ network_check/
 
 Or on Windows, double‑click `network_check.bat` if you created it.
 
-2) **Network Discovery & Scan**
+### 2) Network Discovery & Scan
+•	Tool discovers devices on your subnet, resolves hostnames, and fingerprints services.**
+•	Concurrent port scanning identifies open ports and potential risks.**
 
-**•	Tool discovers devices on your subnet, resolves hostnames, and fingerprints services.**
-**•	Concurrent port scanning identifies open ports and potential risks.**
+### 3) **Analysis & Classification**
+•	Devices are classified and assigned risk scores.**
+•	Baseline updates detect anomalies, new devices, and IP changes.**
 
-3) **Analysis & Classification**
+### 4) **Live Monitoring (Optional)**
+•	Interactive console allows inspection of devices in real-time.**
+•	Watch mode updates live stats, ASCII graphs, and alerts for critical changes.**
 
-**•	Devices are classified and assigned risk scores.**
-**•	Baseline updates detect anomalies, new devices, and IP changes.**
-
-4) **Live Monitoring (Optional)**
-
-**•	Interactive console allows inspection of devices in real-time.**
-**•	Watch mode updates live stats, ASCII graphs, and alerts for critical changes.**
-
-5) **Output & Visualization**
-
-**•	Generates HTML network maps with color-coded risks and vendor info.**
-**•	Saves scan snapshots for historical tracking.**
+### 5) **Output & Visualization**
+•	Generates HTML network maps with color-coded risks and vendor info.**
+•	Saves scan snapshots for historical tracking.**
 
 ---
 
@@ -202,13 +198,13 @@ This activates the venv before running the script.
 
 The project also includes two additional Python scripts that provide alternative ways to interact with the MR.ROBOT scanner:
 1) `cinematic_network_check.py`
- 	• A more “cinematic” version of the network scanner, designed for visual flair.
- 	• Displays sequences reminiscent of classic hacker movie screens.
- 	• Mostly for demonstration or entertainment purposes—less practical for actual network scanning.
+• A more “cinematic” version of the network scanner, designed for visual flair.
+• Displays sequences reminiscent of classic hacker movie screens.
+• Mostly for demonstration or entertainment purposes—less practical for actual network scanning.
 2) `network_check.py`
- 	• Contains the original, monolithic version of the MR.ROBOT scanner.
- 	• All functionality is in a single script, prior to modularization into /core, /analysis, /monitor, /network, /output, and /utils.
- 	• Useful for reference or for running a quick, self-contained scan without setup.
+• Contains the original, monolithic version of the MR.ROBOT scanner.
+• All functionality is in a single script, prior to modularization into /core, /analysis, /monitor, /network, /output, and /utils.
+• Useful for reference or for running a quick, self-contained scan without setup.
 
 These scripts complement the modular project but are primarily provided for reference and cinematic demonstration rather than production use.
 
@@ -296,7 +292,7 @@ The /analysis folder contains all scripts responsible for monitoring network dev
 
 
 ### Core Module
-The /core folder contains the network discovery, port scanning, and device reconnaissance logic.
+The `/core` folder contains the network discovery, port scanning, and device reconnaissance logic.
 This is the heart of the CLI, responsible for detecting devices on your network, scanning open ports, and collecting information needed for analysis and risk assessment.
 
 #### Files:
@@ -304,7 +300,7 @@ This is the heart of the CLI, responsible for detecting devices on your network,
 1) **discovery.py**
 
 Performs ARP-based network discovery:
-	•	arp_discovery(network): Sends ARP requests across the specified subnet and collects live devices.
+	•	`arp_discovery(network)`: Sends ARP requests across the specified subnet and collects live devices.
 	•	Automatically resolves MAC vendor info using the mac-vendor-lookup cache.
 	•	Returns a list of devices with the following fields:
 	•	ip
@@ -314,8 +310,8 @@ Performs ARP-based network discovery:
 2) **ports.py**
 
 Handles port scanning for discovered devices:
-	•	scan_ports(ip): Scans a predefined list of COMMON_PORTS (from config/settings.py) on the target IP.
-	•	check_port(ip, port): Attempts a TCP connection to a single port with timeout PORT_TIMEOUT.
+	•	`scan_ports(ip)`: Scans a predefined list of COMMON_PORTS (from `config/settings.py`) on the target IP.
+	•	`check_port(ip, port)`: Attempts a TCP connection to a single port with timeout PORT_TIMEOUT.
 	•	Uses ThreadPoolExecutor for concurrent scanning, speeding up results for multiple ports.
 
 3) **recon.py**
@@ -323,9 +319,9 @@ Handles port scanning for discovered devices:
 Performs device reconnaissance and fingerprinting:
 	•	recon_device(dev, dhcp_names): Enhances basic discovery data with:
 	•	Hostname resolution (via DHCP or reverse DNS)
-	•	Open ports (scan_ports)
-	•	Device classification (classifier.classify_device)
-	•	Risk assessment (risk_engine.risk_score & vendor_risk)
+	•	Open ports (`scan_ports`)
+	•	Device classification (`classifier.classify_device`)
+	•	Risk assessment (`risk_engine.risk_score` & `vendor_risk`)
 	•	Optional OS fingerprinting if device risk is above low
 	•	Printer detection and HTTP service banners
 	•	Returns a detailed dictionary with keys:
@@ -334,17 +330,17 @@ Performs device reconnaissance and fingerprinting:
 4) **scanner.py**
 
 Coordinates full network scans:
-	•	run_recon_scan(devices, dhcp_names, devices_ref=None, show_progress=True):
+	•	`run_recon_scan(devices, dhcp_names, devices_ref=None, show_progress=True)`:
 	•	Accepts a list of devices from discovery.py.
-	•	Runs recon_device concurrently across all devices (threaded, max threads from MAX_THREADS in settings).
-	•	Optionally updates a shared devices_ref dictionary with progress info.
-	•	Uses tqdm to show a live progress bar if show_progress=True.
+	•	Runs recon_device concurrently across all devices (threaded, max threads from `MAX_THREADS` in settings).
+	•	Optionally updates a shared `devices_ref` dictionary with progress info.
+	•	Uses `tqdm` to show a live progress bar if show_progress=True.
 	•	Returns a list of fully scanned and analyzed devices.
 
 #### Notes
 	•	The core module is modular and reusable:
-	•	Discovery (discovery.py) and scanning (ports.py) can be run independently.
-	•	Recon (recon.py) enriches device data for the analysis engine.
+	•	Discovery (`discovery.py`) and scanning (`ports.py`) can be run independently.
+	•	Recon (`recon.py`) enriches device data for the analysis engine.
 	•	Designed for large networks: concurrency and progress tracking allow scanning dozens of devices efficiently.
 	•	All output is compatible with the analysis module for anomaly detection and baseline tracking.
 
@@ -352,7 +348,7 @@ Coordinates full network scans:
 
 
 ### Live Monitoring (/monitor)
-The /monitor module provides real-time, interactive network monitoring.
+The `/monitor` module provides real-time, interactive network monitoring.
 It is designed for continuous observation of your network, giving live stats, interactive shell commands, and automatic baseline/anomaly detection.
 
 #### Files:
@@ -363,7 +359,7 @@ Provides the interactive IP shell:
 	•	Offers a real-time CLI where users can inspect discovered devices while scanning continues in the background.
 	•	Features:
 	•	Colored output for risk levels (High / Medium / Low).
-	•	Sound alerts (beep()) for new devices.
+	•	Sound alerts (`beep()`) for new devices.
 	•	Commands:
 	•	:disable / :enable → disable/enable the interactive console.
 	•	:help → show the shell help message.
@@ -390,12 +386,12 @@ Generates live network summaries:
 3) **watch_mode.py**
 
 Orchestrates continuous network monitoring:
-	•	watch_mode(interval=600):
+	•	`watch_mode(interval=600)`:
 	•	Runs scheduled scans every interval seconds.
-	•	Combines discovery (arp_discovery), DHCP fingerprinting, recon (run_recon_scan), baseline updates, and anomaly detection.
-	•	Updates devices_ref["current"] for the live console.
-	•	Generates HTML map snapshots (generate_html_map) and saves scans for history.
-	•	Calls live_wait() to display live stats and countdown until next scan.
+	•	Combines discovery (`arp_discovery`), DHCP fingerprinting, recon (`run_recon_scan`), baseline updates, and anomaly detection.
+	•	Updates `devices_ref["current"]` for the live console.
+	•	Generates HTML map snapshots (`generate_html_map`) and saves scans for history.
+	•	Calls `live_wait()` to display live stats and countdown until next scan.
 
 #### Workflow / Features:
   1)	Start Watch Mode: 
@@ -414,7 +410,7 @@ Orchestrates continuous network monitoring:
 	  •	New devices or port changes trigger console beeps and messages.
 	  •	Anomalies (e.g., IP change, new ports) are detected automatically via   the   analysis module.
 	5)	Output & snapshots
-	  •	HTML map generation (output/html_map) to visualize devices on a network layout.
+	  •	HTML map generation (`output/html_map`) to visualize devices on a network layout.
 	  •	Periodic scan snapshots for historical analysis.
 
 #### Notes
@@ -436,7 +432,7 @@ This module provides low-level network discovery and device fingerprinting. It�
 Implements DHCP fingerprinting:
 	•	Listens for DHCP traffic (UDP ports 67/68) to capture hostnames of devices.
 	•	Returns a dictionary mapping MAC addresses to discovered hostnames.
-	•	Timeout can be set with dhcp_fingerprint(timeout=5).
+	•	Timeout can be set with `dhcp_fingerprint(timeout=5)`.
 
 2) **fingerprint.py**
 
@@ -445,25 +441,25 @@ Performs OS and service detection:
 	•	TTL ≤ 64 → Linux / macOS / iOS
 	•	TTL ≤ 128 → Windows
 	•	Else → Generic network device
-	•	detect_http_service(ip, port) → Detects HTTP server banner for active web ports.
-	•	detect_printer(ip, ports) → Identifies network printers (e.g., port 9100, Zebra RAW printers).
+	•	`detect_http_service(ip, port)` → Detects HTTP server banner for active web ports.
+	•	`detect_printer(ip, ports)` → Identifies network printers (e.g., port 9100, Zebra RAW printers).
 
 3) **hostname.py**
 
 Resolves hostnames for discovered IPs:
-	•	resolve_hostname(ip) → Reverse DNS lookup; returns "unknown" if not resolvable.
+	•	`resolve_hostname(ip)` → Reverse DNS lookup; returns "unknown" if not resolvable.
 
 ⸻
 
 #### How it integrates:
 	•	During scans (/core/scanner.py):
-	•	DHCP fingerprinting provides hostnames (dhcp_names) to the recon module.
+	•	DHCP fingerprinting provides hostnames (`dhcp_names`) to the recon module.
 	•	Hostnames are combined with MAC and vendor info for richer device profiles.
-	•	Recon module (/core/recon.py) uses this info to:
-	•	Determine device type (classify_device)
-	•	Assess risk (risk_engine)
+	•	Recon module (`/core/recon.py`) uses this info to:
+	•	Determine device type (`classify_device`)
+	•	Assess risk (`risk_engine`)
 	•	Record open ports and active services for each host.
-	•	These discovery/fingerprinting results feed directly into live monitoring and anomaly detection, allowing the console and watch mode to display human-readable hostnames, OS guesses, and potential issues.
+	•	These `discovery/fingerprinting` results feed directly into live monitoring and anomaly detection, allowing the console and watch mode to display human-readable hostnames, OS guesses, and potential issues.
 
 ---
 
@@ -487,7 +483,7 @@ Generates a dynamic HTML network map with nodes colored by:
 	•	Cameras (Hikvision) → red
 	•	Labels include device type and last seen time.
 	•	Click on nodes to view detailed device info in a modal popup.
-	•	Map auto-refreshes every 10 minutes from network_data.json.
+	•	Map auto-refreshes every 10 minutes from `network_data.json`.
 
 ##### Usage:
 ```bash
@@ -498,8 +494,8 @@ Generates a dynamic HTML network map with nodes colored by:
 2) **snapshot.py**
 
 Handles saving and loading scan results:
-	•	save_scan(results) → Saves current scan to a timestamped JSON file in LOG_DIR.
-	•	load_last_scan() → Loads the latest saved scan for review or comparison.
+	•	`save_scan(results)` → Saves current scan to a timestamped JSON file in LOG_DIR.
+	•	`load_last_scan()` → Loads the latest saved scan for review or comparison.
 
 These snapshots feed into anomaly detection and historical analysis.
 
@@ -514,10 +510,10 @@ This module provides terminal spinners and animated indicators for long-running 
 Key elements:
 	•	Thread-safe printing: Uses print_lock to prevent console clashes.
 	•	Spinner functions:
-	•	start_spinner(text="Scanning network") → Starts an animated spinner with custom text.
-	•	stop_spinner() → Stops the active spinner.
-	•	_spinner_worker(text) → Internal function running the spinner animation in a separate thread.
-	•	spinner_loop(stop_event, msg="Scanning...") → A looping spinner using Unicode frames, controllable with a threading.Event.
+	•	`start_spinner(text="Scanning network")` → Starts an animated spinner with custom text.
+	•	`stop_spinner()` → Stops the active spinner.
+	•	`_spinner_worker(text)` → Internal function running the spinner animation in a separate thread.
+	•	`spinner_loop(stop_event, msg="Scanning...")` → A looping spinner using Unicode frames, controllable with a threading.Event.
 	•	Usage: Ideal for showing progress when waiting for scans, recon, or other background tasks. Works well with threads and stops cleanly when the task completes.
 
 ---
@@ -528,22 +524,23 @@ This module provides thread-safe printing and progress reporting utilities for m
 
 1) **threading_safe.py**
 
-Key components:
-	•	Locks for concurrency control:
-      - progress_lock = threading.Lock()
-      - stdout_lock = threading.Lock()
-      - print_lock = threading.Lock()
+#### Key components:
+	• Locks for concurrency control:
+    • `progress_lock = threading.Lock()`
+    • `stdout_lock = threading.Lock()`
+    • `print_lock = threading.Lock()`
 
 These ensure that multiple threads don’t write over each other in the terminal.
 
 #### Usage:
 	•	Use safe_print instead of the normal print when multiple threads may output simultaneously.
-	•	Use safe_tqdm_write to safely write messages while a tqdm progress bar is active, preventing visual glitches.
+	•	Use `safe_tqdm_write` to safely write messages while a `qdm` progress bar is active, preventing visual glitches.
 
 #### Notes:
 	•	The earlier duplicate safe_print definition can be removed—keep only the one with the lock.
-	•	Integrates nicely with your /monitor/console.py or any multi-threaded scan to maintain clean terminal output.
+	•	Integrates nicely with your `/monitor/console.py` or any multi-threaded scan to maintain clean terminal output.
 
+---
 
 
 ## License

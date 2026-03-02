@@ -22,21 +22,21 @@ def beep():
     safe_print("\a", end='')
 
 def print_shell_help():
-    safe_print("""
+    safe_print(f"""
 💡 {CYAN}INTERACTIVE IP SHELL{RESET}
 
-Sto monitorando la rete in background.
-Mentre aspetti la prossima scansione puoi esplorare i dispositivi trovati 👇
+Network monitoring is running in the background.
+While waiting for the next scan, you can explore detected devices 👇
 
-👉 Digita un indirizzo IP per vedere i dettagli completi del device
-👉 Analizza porte aperte, vendor, rischio e ultima attività
+👉 Type an IP address to view full device details
+👉 Inspect open ports, vendor, risk level and last activity
 
-Comandi disponibili:
-   :disable   → disabilita temporaneamente la console
-   :enable    → riattiva la console
-   :help      → mostra questo messaggio
+Available commands:
+   :disable   → temporarily disable console input
+   :enable    → re-enable console input
+   :help      → show this message
 
-🧠 Tip: prova ad analizzare uno degli IP appena rilevati mentre continuo a scansionare.
+🧠 Tip: try inspecting one of the recently detected IPs while scanning continues.
 """)
 
 def colorize_risk(risk_str):
@@ -71,12 +71,12 @@ def suggest_interesting_ips(devices, inspected=None, limit=5, cooldown=INSPECT_C
 def print_suggestions(devices, inspected=None, limit=5):
     suggestions = suggest_interesting_ips(devices, inspected, limit=limit)
     if suggestions:
-        safe_print(f"{CYAN}⚡ Dispositivi interessanti da analizzare:{RESET}")
+        safe_print(f"{CYAN}⚡ Inteesting devices to inspect:{RESET}")
         for device in suggestions: 
             ip = device["ip"]
             ports = device.get("ports") or []
             ports_str = ", ".join(map(str, ports)) if ports else "none"
-            safe_print(f"   {ip} → Porte aperte: {ports_str} | Risk: {colorize_risk(device['risk'])}")
+            safe_print(f"   {ip} → Open ports: {ports_str} | Risk: {colorize_risk(device['risk'])}")
         safe_print()
 
 def spinner_loop(stop_event, msg="Scanning..."):
@@ -125,7 +125,7 @@ def ip_console_thread(devices_ref):
                 done = devices_ref.get("scan_progress", 0)
                 total = devices_ref.get("scan_total", 0)
                 percent = int((done / max(total, 1)) * 100)
-                safe_print(f"🛰 Scan attivo: {done}/{total} device analizzati ({percent}%)")
+                safe_print(f"🛰 Scan running: {done}/{total} devices analyzed ({percent}%)")
 
             if not devices:
                 if not spinner_thread or not spinner_thread.is_alive():
@@ -140,7 +140,7 @@ def ip_console_thread(devices_ref):
             new_devices = [d for d in devices if d["ip"] not in all_known_devices]
             if new_devices:
                 beep()
-                safe_print("\n🚨 Nuovi IP da analizzare!!")
+                safe_print("\n🚨 New IPs to analyze!!")
                 for d in new_devices:
                     safe_print(f"   🆕 {d['ip']} ({d['device']})")
                     device_states[d['ip']] = d
@@ -160,60 +160,60 @@ def ip_console_thread(devices_ref):
 
                 if cmd == "disable":
                     devices_ref["console_enabled"] = False
-                    safe_print("🛑 Console disabilitata (watch continua)")
+                    safe_print("🛑 Console disabled (background watch still active)")
                     continue
                 elif cmd == "enable":
                     devices_ref["console_enabled"] = True
-                    safe_print("✅ Console riattivata")
+                    safe_print("✅ Console re-enabled")
                     continue
                 elif cmd == "help":
                     print_shell_help()
                     continue
                 elif cmd == "top":
                     top_devices = suggest_interesting_ips(devices, recently_inspected, limit=10)
-                    safe_print(f"{RED}🔥 Top 10 device più rischiosi:{RESET}")
+                    safe_print(f"{RED}🔥 Top 10 highest-risk devices:{RESET}")
                     for d in top_devices:
                         ports = ", ".join(map(str,d.get("ports") or [])) or "none"
-                        safe_print(f"   {d['ip']} → Porte aperte: {ports} | Risk: {colorize_risk(d['risk'])}")
+                        safe_print(f"   {d['ip']} → Open ports: {ports} | Risk: {colorize_risk(d['risk'])}")
                     continue
                 elif cmd == "new":
                     if new_devices:
-                        safe_print("🆕 Nuovi device:")
+                        safe_print("🆕 New devices:")
                         for d in new_devices:
                             safe_print(f"   {d['ip']} ({d['device']})")
                     else:
-                        safe_print("🔹 Nessun nuovo device trovato.")
+                        safe_print("🔹 No new devices found.")
                     continue
                 elif cmd == "watch" and len(cmd_parts) == 2:
                     watch_ip = cmd_parts[1]
                     watch_list.add(watch_ip)
-                    safe_print(f"👁 Watch attivo su {watch_ip}")
+                    safe_print(f"👁 Watch enabled for {watch_ip}")
                     continue
                 elif cmd == "timeline" and len(cmd_parts) == 2:
                     ip = cmd_parts[1]
                     events = devices_ref.get("timeline", {}).get(ip, [])
                     if events:
-                        safe_print(f"📜 Timeline di {ip}:")
+                        safe_print(f"📜 Timeline for {ip}:")
                         for e in events:
                             t_str = time.strftime("%H:%M:%S", time.localtime(e["time"]))
                             ports = ", ".join(map(str, e["ports"])) if e["ports"] else "none"
                             safe_print(f"  [{t_str}] Ports: {ports} | Risk: {e['risk']}")
                     else:
-                        safe_print(f"🔹 Nessun evento storico per {ip}")
+                        safe_print(f"🔹 No historical events for {ip}")
                     continue
                 else:
-                    safe_print(f"⚠️ Comando sconosciuto: {cmd} (digita :help)")
+                    safe_print(f"⚠️ Unknown command: {cmd} (type :help)")
                     continue
 
             if not devices_ref.get("console_enabled", True):
-                safe_print("🔒 Console disabilitata — digita ':enable' per riattivarla")
+                safe_print("🔒 Console disabled — type ':enable' to reactivate")
                 safe_print("⏳ Still scanning... don't worry 😉\n")
                 continue
 
             ip_map = {d["ip"]: d for d in devices}
             for w_ip in watch_list:
                 if w_ip in ip_map and device_states.get(w_ip) != ip_map[w_ip]:
-                    safe_print(f"👁 ALERT: stato di {w_ip} aggiornato!")
+                    safe_print(f"👁 ALERT: state updated for {w_ip}!")
                     beep()
                     device_states[w_ip] = ip_map[w_ip]
 
@@ -233,15 +233,15 @@ def ip_console_thread(devices_ref):
                         val = ", ".join(map(str,val))
                     safe_print(f"{k.capitalize():<11}: {val}")
                 safe_print("-"*40 + "\n")
-                safe_print("💡 Mentre aspetti la mia prossima scansione puoi analizzare un altro IP se vuoi, digitalo qui: se dico che è gratis magari ti convinco di più?! XD")
+                safe_print("💡 While waiting for the next scan you can inspect another IP (yes, it's free!). Thought that might convince you 😉")
             else:
-                safe_print("❌ IP non presente tra i dispositivi rilevati.")
+                safe_print("❌ IP not found among detected devices.")
 
             with open(STATE_FILE, "w") as f:
                 json.dump(devices_ref.get("current", []), f, indent=2)
 
     except KeyboardInterrupt:
-        safe_print("\n🛑 Uscita dalla console...")
+        safe_print("\n🛑 Exiting console...")
         if spinner_thread and spinner_thread.is_alive():
             spinner_event.set()
             spinner_thread.join()
